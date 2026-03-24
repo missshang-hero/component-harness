@@ -1,0 +1,76 @@
+# 前端组件生成器 Harness 配置
+
+harness:
+  name: "frontend-component-harness"
+  version: "1.0.0"
+  description: "根据需求描述自动生成前端组件"
+
+# 默认生成配置
+defaults:
+  framework: "react"  # react | vue
+  language: "typescript"  # typescript | javascript
+  styling: "css-modules"  # css-modules | styled-components | tailwind
+  testing: "vitest"  # vitest | jest
+  includeStorybook: true
+
+# 约束配置
+constraints:
+  codeQuality:
+    maxLinesPerFunction: 50
+    maxProps: 10
+    requirePropTypes: true
+    requireJSDoc: true
+  
+  naming:
+    component: "PascalCase"
+    files: "PascalCase"
+    cssModules: "camelCase"
+  
+  testing:
+    minCoverage: 80
+    requiredTestCases:
+      - "rendering"
+      - "props"
+      - "events"
+      - "edgeCases"
+  
+  documentation:
+    requireREADME: true
+    requireJSDoc: true
+    requireStorybook: true
+
+# 步骤配置
+steps:
+  - id: "analyze"
+    name: "需求分析"
+    enabled: true
+    
+  - id: "design"
+    name: "组件设计"
+    enabled: true
+    
+  - id: "implement"
+    name: "代码实现"
+    enabled: true
+    
+  - id: "style"
+    name: "样式生成"
+    enabled: true
+    
+  - id: "test"
+    name: "测试生成"
+    enabled: true
+    
+  - id: "document"
+    name: "文档生成"
+    enabled: true
+    
+  - id: "validate"
+    name: "验证检查"
+    enabled: true
+
+# 输出配置
+output:
+  structure: "component-folder"  # component-folder | flat
+  includeIndex: true
+  includeTypes: true
